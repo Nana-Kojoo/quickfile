@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickFile — Simple tools. Thoughtfully made.</title>
+  <meta name="description" content="Fast, private tools for PDFs, images and archives. Merge, split, compress and convert files right in your browser. No uploads, no account.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="QuickFile — Simple tools. Thoughtfully made.">
+  <meta property="og:description" content="Fast, private tools for the files you work with every day. No account, no uploads — just get things done.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M11.5 8H18l5 5v9.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 10 22.5v-13A1.5 1.5 0 0 1 11.5 8z' fill='%23fff'/%3E%3Cpath d='M16.5 13l-3 4.5h2.5l-1 3.5 3.5-5h-2.5z' fill='%232563eb'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('qf:theme'));
+        if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#/" class="logo-group" aria-label="QuickFile home">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+          <path d="M11.5 8H18l5 5v9.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 10 22.5v-13A1.5 1.5 0 0 1 11.5 8z" fill="#fff"/>
+          <path d="M18 8v3.5a1.5 1.5 0 0 0 1.5 1.5H23" fill="#c7d9ff"/>
+          <path d="M16.5 13l-3 4.5h2.5l-1 3.5 3.5-5h-2.5z" fill="#2563eb"/>
+        </svg>
+        <span class="wordmark">QuickFile</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="#/tools">Tools</a>
+        <a href="#popular">Popular</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#/privacy">Privacy</a>
+        <a href="#/help">Help</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger" data-open-palette aria-label="Search tools (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search tools…</span><kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="header-icon-btn search-trigger-mobile" data-open-palette aria-label="Search tools">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="#/donate" class="header-icon-btn donate-btn" aria-label="Support the developer" title="Support the developer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <button type="button" class="header-icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark theme">
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button type="button" class="header-icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+      <a href="#/tools">Tools</a>
+      <a href="#popular">Popular</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#/privacy">Privacy</a>
+      <a href="#/help">Help</a>
+      <a href="#/donate">♥ Support the developer</a>
+      <a href="#/tools" class="btn btn-primary">Explore tools</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ================= HOME ================= -->
+    <div id="view-home">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <h1>Your documents.<br><span class="accent-word">Sorted</span> in seconds.</h1>
+            <p class="lead">Fast, private tools for the files you work with every day. Everything runs in your browser, so your files never leave your device.</p>
+            <div class="hero-cta">
+              <a href="#/tools" class="btn btn-primary btn-lg">
+                Explore all tools
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#popular" class="btn btn-outline btn-lg">See popular tools</a>
+            </div>
+            <p class="hero-hint">Press <kbd>Ctrl</kbd><kbd>K</kbd> or <kbd>/</kbd> to search any tool</p>
+          </div>
+          <div class="hero-drop reveal reveal-delay-1" id="heroDrop"></div>
+        </div>
+      </section>
+
+      <div class="trust-row">
+        <div class="container">
+          <div class="trust-items reveal">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span><span data-tool-count>15</span> everyday tools</span>
+            </span>
+            <span class="trust-divider" aria-hidden="true"></span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              100% in-browser
+            </span>
+            <span class="trust-divider" aria-hidden="true"></span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              No account required
+            </span>
+            <span class="trust-divider" aria-hidden="true"></span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              Free, no watermarks
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="popular">
+        <div class="container">
+          <div class="section-header row reveal">
+            <div>
+              <h2>Popular tools</h2>
+              <p>Everything you need for everyday file tasks, without the unnecessary steps.</p>
+            </div>
+          </div>
+          <div class="tools-grid reveal" id="popularGrid"></div>
+          <div class="view-all reveal">
+            <a href="#/tools" class="link-arrow">
+              View all tools
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2>Everything you need. In one place.</h2>
+            <p>From everyday PDF tasks to image conversion and archive management, QuickFile brings useful file tools together in one simple workspace.</p>
+          </div>
+          <div class="toolkit-cats reveal" id="toolkitCats"></div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="how-it-works">
+        <div class="container">
+          <div class="section-header center reveal">
+            <h2>From file to finished in three steps.</h2>
+            <p>QuickFile keeps the busywork out of your way, so you can focus on what comes next.</p>
+          </div>
+          <div class="steps-grid reveal">
+            <div class="step-card">
+              <div class="step-number">01</div>
+              <div class="step-content"><h3>Choose a tool</h3><p>Pick a tool, search with <kbd>Ctrl</kbd><kbd>K</kbd>, or drop a file above and we'll suggest one.</p></div>
+            </div>
+            <div class="step-card">
+              <div class="step-number">02</div>
+              <div class="step-content"><h3>Add your files</h3><p>Drop files anywhere on the page, browse your device, or paste images.</p></div>
+            </div>
+            <div class="step-card">
+              <div class="step-number">03</div>
+              <div class="step-content"><h3>Download your result</h3><p>Processing happens instantly on your device. Download one file or everything as a ZIP.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container privacy-grid">
+          <div class="privacy-content reveal">
+            <h2>Your files. Your business.</h2>
+            <p class="privacy-headline">Privacy isn't a feature. It's the default.</p>
+            <p>Every QuickFile tool runs entirely in your browser. Your documents are never uploaded, never stored on a server, and never used for training.</p>
+            <div class="privacy-principles">
+              <div class="principle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>No uploads. Files are processed on your device.</div>
+              <div class="principle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>No accounts, sign-ups or email required.</div>
+              <div class="principle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Nothing is kept once you close the tab.</div>
+            </div>
+            <a href="#/privacy" class="btn btn-outline">Read our privacy promise</a>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <div class="privacy-visual-card">
+              <div class="device-diagram" aria-hidden="true">
+                <div class="device-box on">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Your device
+                </div>
+                <div class="device-arrow">
+                  <svg width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"><line x1="0" y1="8" x2="26" y2="8"/></svg>
+                </div>
+                <div class="device-box off">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                  Server
+                </div>
+              </div>
+              <p>Local-first processing keeps your files on your device. There's no server to send them to.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="faq">
+        <div class="container">
+          <div class="section-header center reveal"><h2>Good to know.</h2></div>
+          <div class="faq-list reveal">
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">Do I need to create an account?<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-answer"><div>No. Every QuickFile tool works without an account. Just open a tool and start working with your files.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">Are my files uploaded anywhere?<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-answer"><div>No. All processing happens locally in your browser using JavaScript. Your files never leave your device. The only things downloaded are the open-source processing libraries the tools use.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">What file types are supported?<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-answer"><div>PDF; images in JPG, PNG, WebP, GIF, BMP and AVIF; and ZIP archives (including ZIP-based formats like DOCX, XLSX and EPUB). Create ZIP accepts any file type. Each tool shows exactly what it accepts.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">Is QuickFile free to use?<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-answer"><div>Yes. Every tool is free, with no watermarks on your output and no daily limits.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">Is there a file size limit?<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-answer"><div>Files can be up to 250 MB each. Since processing uses your device's memory, very large files may be slower on phones and older computers.</div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">Can I use QuickFile on my phone?<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="faq-answer"><div>Yes. QuickFile works in any modern mobile browser, and every tool is designed to work well on small screens.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="container reveal">
+          <h2>Less time managing files. More time getting things done.</h2>
+          <p>Everything you need for everyday file tasks is just a few clicks away.</p>
+          <a href="#/tools" class="btn btn-primary btn-lg">
+            Explore QuickFile tools
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= ROUTED PAGES ================= -->
+    <div id="view-page" hidden></div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#/" class="logo-group">
+            <svg class="logo-mark" style="width:28px;height:28px" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+              <path d="M11.5 8H18l5 5v9.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 10 22.5v-13A1.5 1.5 0 0 1 11.5 8z" fill="#fff"/>
+              <path d="M16.5 13l-3 4.5h2.5l-1 3.5 3.5-5h-2.5z" fill="#2563eb"/>
+            </svg>
+            <span class="wordmark" style="font-size: var(--text-base);">QuickFile</span>
+          </a>
+          <p>Simple, private tools for everyday documents. Everything runs in your browser.</p>
+        </div>
+        <div class="footer-col">
+          <h4>PDF</h4>
+          <ul>
+            <li><a href="#/tools/merge-pdf">Merge PDF</a></li>
+            <li><a href="#/tools/split-pdf">Split PDF</a></li>
+            <li><a href="#/tools/compress-pdf">Compress PDF</a></li>
+            <li><a href="#/tools/organize-pdf">Organize PDF</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>More tools</h4>
+          <ul>
+            <li><a href="#/tools/compress-image">Compress Image</a></li>
+            <li><a href="#/tools/convert-image">Convert Image</a></li>
+            <li><a href="#/tools/qr-generator">QR Generator</a></li>
+            <li><a href="#/tools">All tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#/about">About</a></li>
+            <li><a href="#/privacy">Privacy</a></li>
+            <li><a href="#/terms">Terms</a></li>
+            <li><a href="#/help">Help</a></li>
+            <li><a href="#/contact">Contact</a></li>
+            <li><a href="#/donate" class="footer-donate">♥ Support the developer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="copyrightYear"></span> QuickFile. All rights reserved. <span class="credit-sep">·</span> <span id="devCredit"></span></span>
+        <span id="localStats">Made for getting things done.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="dropOverlay" class="drop-overlay" hidden>
+    <div class="drop-overlay-box">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Drop to add your files
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
